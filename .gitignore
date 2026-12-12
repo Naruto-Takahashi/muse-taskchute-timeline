@@ -1,0 +1,46 @@
+# Muse Space runtime data — never commit (personal task data)
+app.db
+app.db-shm
+app.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Build outputs / runtime staging
+.space-build/
+.space-build-cvm/
+.harness/
+audits/
+client/dist/
+client/dist-cvm/
+server/dist/
+dist/
+
+# Dependencies and tool caches
+node_modules/
+*.tsbuildinfo
+.xmds-icon
+
+# Local / OS / secrets
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Muse の Space 雛形に由来するファイル（再配布の許諾がないため公開しない）。
+# 手元ではプレビュー用に置いておけるが、コミットしない。一覧は NOTICE.md。
+client/src/widget-kit/
+client/src/spaceTarget.ts
+client/src/api.ts
+client/src/globals.d.ts
+client/src/main.tsx
+client/build.mjs
+client/index.html
+client/tsconfig.json
+server/tsconfig.json
+tsconfig.base.json
+bunfig.toml
+package.json
+bun.lock
+drizzle/0001_initial.sql
+drizzle/meta/

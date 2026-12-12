@@ -1,0 +1,20 @@
+{
+  "description": "A personal to-do list space with a glanceable home-screen widget view, managed and updated by the assistant.",
+  "entry": "client/dist/index.html",
+  "name": "ToDoウィジェット",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "todouizietuto",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ],
+  "widgets": [
+    {
+      "id": "todo",
+      "name": "ToDo",
+      "refreshMinutes": 60
+    }
+  ]
+}
