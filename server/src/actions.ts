@@ -625,6 +625,68 @@ export const Actions = {
     },
   }),
 
+  remapCategories: defineAction({
+    description:
+      "Renames categories in bulk across to-dos and mirrored calendar events, for when the category set itself changes (code in todo.ts/theme.css renamed, existing rows still carrying the old names). Each rename moves every row whose category equals `from` to `to`, touching nothing else; returns how many rows moved per pair. Idempotent: rows already in the target category are untouched, so re-running the same renames moves nothing.",
+    request: z.object({
+      renames: z
+        .array(
+          z.object({
+            from: z.string().trim().min(1).max(20),
+            to: z.string().trim().min(1).max(20),
+          }),
+        )
+        .min(1)
+        .max(20),
+    }),
+    response: z.object({
+      todosUpdated: z.number(),
+      calendarEventsUpdated: z.number(),
+      details: z.array(
+        z.object({
+          from: z.string(),
+          to: z.string(),
+          todos: z.number(),
+          calendarEvents: z.number(),
+        }),
+      ),
+    }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      const now = new Date();
+      const details: Array<{ from: string; to: string; todos: number; calendarEvents: number }> =
+        [];
+      let todosUpdated = 0;
+      let calendarEventsUpdated = 0;
+      for (const rename of args.renames) {
+        if (rename.from === rename.to) {
+          details.push({ from: rename.from, to: rename.to, todos: 0, calendarEvents: 0 });
+          continue;
+        }
+        const movedTodos = await db
+          .update(schema.todos)
+          .set({ category: rename.to, updatedAt: now })
+          .where(eq(schema.todos.category, rename.from))
+          .returning();
+        const movedEvents = await db
+          .update(schema.calendarEvents)
+          .set({ category: rename.to, updatedAt: now })
+          .where(eq(schema.calendarEvents.category, rename.from))
+          .returning();
+        details.push({
+          from: rename.from,
+          to: rename.to,
+          todos: movedTodos.length,
+          calendarEvents: movedEvents.length,
+        });
+        todosUpdated += movedTodos.length;
+        calendarEventsUpdated += movedEvents.length;
+      }
+      ctx.invalidateQueries();
+      return { todosUpdated, calendarEventsUpdated, details };
+    },
+  }),
+
   refreshTodos: defineAction({
     description:
       "Asks the user's agent to re-review memory, recent chats, calendar and mail, sync the next two weeks of Google Calendar events onto the timeline, and bring the to-do list up to date (add new commitments, move changed deadlines, complete finished items). Runs daily in the morning via cron; also callable manually.",
