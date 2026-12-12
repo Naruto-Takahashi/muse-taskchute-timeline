@@ -1,8 +1,9 @@
-# muse-taskchute-timeline
+# muse-timeline-todo
 
 **タイムラインで管理するタスク管理を、登録と整理だけエージェントに任せる。**
 
-[Muse](https://muse.ai/) の Space として動く、タスクシュート（TaskChute）風のToDoアプリです。
+[Muse](https://muse.ai/) の Space として動く、タイムライン型のToDoアプリです。
+タスクシュート（TaskChute）の時間管理の考え方に着想を得た個人開発で、公式のタスクシュートとは無関係です。
 一日をタイムラインで組み立てる管理方法は強力ですが、タスクを登録し、
 見積もりを付け、締切の変更を追いかける手間が続きません。
 このアプリでは、その部分をユーザーの Muse エージェントが引き受けます。
@@ -33,7 +34,7 @@ Muse が新しく作った Space の雛形の上に、このリポジトリの�
 
 1. Muse のエージェントに、次のように頼みます。
 
-   > https://github.com/Naruto-Takahashi/muse-taskchute-timeline をもとに、TypeScript の Space を新しく作って。
+   > https://github.com/Naruto-Takahashi/muse-timeline-todo をもとに、TypeScript の Space を新しく作って。
    > 雛形のファイルはそのまま使い、その上にこのリポジトリの `client/src`・`server/src`・`drizzle`・`space.json` の
    > `targets` と `widgets` を重ねてください。手順と注意点は README の「導入方法」と AGENTS.md に従ってください。
 
