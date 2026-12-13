@@ -2,6 +2,8 @@
 
 [日本語](./README.md) | **English**
 
+<img src="docs/promo/app-icon.png" width="96" alt="">
+
 # muse-timeline-todo
 
 **Plan your day on a timeline. Let your agent handle the task entry and upkeep.**
