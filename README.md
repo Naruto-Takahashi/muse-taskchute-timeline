@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/c248eda2-95aa-497f-9d65-b81f65b21046
 - **ホーム画面ウィジェット**: 今やるタスクと今日の続きをひと目で確認（large / medium 推奨）
 - **誤操作の取り消し**: 完了後8秒間は元のキュー位置に戻せる
 
-![iPhone のホーム画面に置いたウィジェット（large / medium）](docs/promo/widgets.png)
+![iPhone のホーム画面に置いたウィジェット（large / medium）](docs/promo/homescreen-widgets.png)
 
 ## 導入方法
 
