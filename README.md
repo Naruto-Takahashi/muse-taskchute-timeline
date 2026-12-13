@@ -1,5 +1,7 @@
 <div align="center">
 
+**日本語** | [English](./README.en.md)
+
 # muse-timeline-todo
 
 **タイムラインで管理するタスク管理を、登録と整理だけエージェントに任せる。**
