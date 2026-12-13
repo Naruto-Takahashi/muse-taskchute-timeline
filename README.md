@@ -2,7 +2,7 @@
 
 **日本語** | [English](./README.en.md)
 
-<img src="docs/promo/app-icon-rounded.png" width="96" alt="">
+<img src="docs/promo/app-icon-check.png" width="96" alt="">
 
 # muse-timeline-todo
 
@@ -21,7 +21,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/7854cab3-cec8-4ff0-b81f-b6bcad65c1b0
+https://github.com/user-attachments/assets/416925fd-dd33-488e-9258-76f046ffe023
 
 [Muse](https://muse.ai/) の Space として動く、タイムライン型のToDoアプリです。
 一日をタイムラインで組み立てる管理方法は強力ですが、タスクを登録し、見積もりを付け、
