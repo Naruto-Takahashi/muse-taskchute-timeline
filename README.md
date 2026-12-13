@@ -2,7 +2,7 @@
 
 **日本語** | [English](./README.en.md)
 
-<img src="docs/promo/app-icon.png" width="96" alt="">
+<img src="docs/promo/app-icon-rounded.png" width="96" alt="">
 
 # muse-timeline-todo
 
