@@ -2,6 +2,8 @@
 
 **日本語** | [English](./README.en.md)
 
+<img src="docs/promo/app-icon.png" width="96" alt="">
+
 # muse-timeline-todo
 
 **タイムラインで管理するタスク管理を、登録と整理だけエージェントに任せる。**
