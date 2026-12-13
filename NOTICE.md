@@ -15,7 +15,7 @@ Muse で TypeScript の Space を作ると、雛形（テンプレート）の�
 - `client/build.mjs` / `client/index.html`
 - `client/tsconfig.json` / `server/tsconfig.json` / `tsconfig.base.json`
 - `package.json` / `bun.lock` / `bunfig.toml`（追加の依存はありません）
-- `drizzle/0001_initial.sql` / `drizzle/meta/_journal.json`
+- `drizzle/0001_initial.sql`（`drizzle/meta/_journal.json` はビルド時に作られる）
 - `client/src/theme.css` 冒頭の `@theme { ... }`（文字サイズの尺度）
 
 手元のプレビュー（[preview/](./preview/README.md)）を動かすときも、これらを自分の Space から
