@@ -33,6 +33,7 @@ Spaceでは壊れる／表示されない」変更になります。
 | `space.json` | Spaceのメタデータ（名前・slug・ターゲット・ウィジェット宣言）。後述の注意あり |
 | `client/src/App.tsx` | Space本体UI（タイムライン／タスク／締切／レビューのタブ） |
 | `client/src/Widget.tsx` | ホーム画面ウィジェットUI（タイムライン固定） |
+| `client/src/TimelineControls.tsx` | 本体の補助部品（日付ラベル・日付ジャンプ・「今へ」ボタン・使い方ガイド・空表示） |
 | `client/src/todo.ts` | 本体とウィジェットで共有する型・分類・セクションA〜H・時刻ユーティリティ |
 | `client/src/main.tsx` | （雛形・非収録）エントリ。`#hatch_view=widget` のとき `Widget`、それ以外は `App` を描画 |
 | `client/src/spaceTarget.ts` | （雛形・非収録）ホストがURLフラグメントで渡す表示ターゲット/ウィジェットサイズの判定 |
@@ -41,7 +42,7 @@ Spaceでは壊れる／表示されない」変更になります。
 | `client/src/widget-kit/` | （雛形・非収録）ウィジェット用UIキット（フレーム・レイアウト・プリミティブ）。触らない |
 | `server/src/actions.ts` | サーバーアクション定義（クライアント↔サーバーの唯一の境界） |
 | `server/src/schema.ts` | Drizzleスキーマ（`todos` / `calendar_events`） |
-| `drizzle/*.sql` | マイグレーション（forward-only）。`0001_initial.sql` と `meta/_journal.json` は雛形・非収録 |
+| `drizzle/*.sql` | マイグレーション（forward-only）。`0001_initial.sql` は雛形・非収録、`meta/_journal.json` はビルド時に生成 |
 | `DATA-PLAN.md` | 設計意図・データの出所・変更履歴の記録。仕様判断の経緯はここ |
 | `icon.webp` | シェルが表示するアイコン。ランタイム所有（後述） |
 

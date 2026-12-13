@@ -31,26 +31,62 @@
 **あなたの Muse に、このリポジトリをもとに同じSpaceを作ってもらいます。**
 このリポジトリには Muse の雛形ファイルを含めていないので（[NOTICE.md](./NOTICE.md)）、
 Muse が新しく作った Space の雛形の上に、このリポジトリのファイルを重ねる形になります。
+追加の npm パッケージは不要です（雛形の依存だけで動きます）。
 
-1. Muse のエージェントに、次のように頼みます。
+### 1. Space を作ってもらう
 
-   > https://github.com/Naruto-Takahashi/muse-timeline-todo をもとに、TypeScript の Space を新しく作って。
-   > 雛形のファイルはそのまま使い、その上にこのリポジトリの `client/src`・`server/src`・`drizzle`・`space.json` の
-   > `targets` と `widgets` を重ねてください。手順と注意点は README の「導入方法」と AGENTS.md に従ってください。
+Muse のエージェントに、次の依頼文をそのまま送ります。
 
-2. エージェントには、次の点も守ってもらいます（上の依頼文と一緒に貼ってもかまいません）。
-   - `client/src/theme.css` は、雛形の theme.css にある `@theme { ... }` ブロックを
-     `@import` の直後に残したうえで、このリポジトリの内容に置き換える。
-   - `drizzle/0002`〜`0004` を、雛形の `drizzle/meta/_journal.json` に登録する
-     （ファイルを置くだけでは適用されないことがある）。
-   - `0002_todos_table.sql` は、雛形の `0001_initial.sql` が作る `entries` / `entry_details`
-     テーブルを消してから `todos` を作る。初回のビルド前に自分の雛形の `0001_initial.sql` を確かめ、
-     これらのテーブルがなければ `DROP TABLE IF EXISTS` に変えるか該当行を消す。
-     一度適用したマイグレーションは編集しない。
-   - `space.json` の `slug` と `platformVersion` は自分の環境のものを使う。
-3. Googleカレンダーとの連携を求められたら許可します（予定のタイトル・場所・時刻だけを保存します）。
-4. 毎朝の見直しを設定します。エージェントに「毎朝7時にこのSpaceの `refreshTodos` を実行して」と頼みます。
-5. ホーム画面にウィジェットを追加します（large か medium がおすすめ）。
+> https://github.com/Naruto-Takahashi/muse-timeline-todo をもとに、TypeScript の Space を新しく作って。
+> README の「導入方法」と AGENTS.md に従い、雛形のファイルはそのまま残して、その上にこのリポジトリのファイルを重ねてください。
+> 作り終えたらビルドと監査（スマホ表示、ウィジェット large / medium）を通し、テスト用のタスクを1件足して「開始」できるか確かめてから報告してください。
+
+エージェントに守ってもらう点は次のとおりです（依頼文の「README に従い」で伝わりますが、気になる場合は一緒に貼ってください）。
+
+- **重ねるもの**: `client/src/`・`server/src/`・`drizzle/*.sql`（`0002`〜`0004`）・`icon.webp`、
+  `space.json` の `targets` と `widgets`。
+- **重ねないもの**: `AGENTS.md`・`DATA-PLAN.md`・`CONTRIBUTING.md`・`NOTICE.md`・`docs/`・`preview/` などの文書と開発用ファイル。
+  動作には不要です。
+- **雛形のまま残すもの**: `client/src/main.tsx`・`api.ts`・`spaceTarget.ts`・`globals.d.ts`・`widget-kit/`、
+  `drizzle/0001_initial.sql`、ビルド設定と `package.json`（一覧は [NOTICE.md](./NOTICE.md)）。
+- **theme.css**: 雛形の theme.css にある `@theme { ... }` ブロックを `@import` の直後に残し、
+  それ以外をこのリポジトリの内容に置き換える（リポジトリ側の該当位置にコメントがあります）。
+- **マイグレーション**: `0002_todos_table.sql` は、雛形の `0001_initial.sql` が作る `entries` / `entry_details`
+  テーブルを消してから `todos` を作ります。初回のビルド前に雛形の `0001_initial.sql` を確かめ、
+  これらのテーブルがなければ `DROP TABLE IF EXISTS` に変えるか該当行を消す。一度適用したマイグレーションは編集しない。
+  `drizzle/meta/_journal.json` はビルド時に作られるので、手で登録する必要はありません。
+- **space.json**: `slug`・`platformVersion`・`entry`・`runtime` は新しく作った Space のものをそのまま使う。
+  `name`（シェルに出るアプリ名）と `description` は好みで変えてかまいません。
+- **アイコン**: `icon.webp` はシェルが表示するアイコンです。置くだけで反映されない場合は、
+  「icon.webp をこのSpaceのアイコンに設定して」と頼みます。
+
+### 2. Googleカレンダーをつなぐ（任意）
+
+カレンダーの予定は、エージェントが毎朝の見直しのときに読んでタイムラインへ同期します。
+Muse で Googleカレンダーの連携がまだなら、最初の見直しのときに許可を求められるので許可します
+（保存するのは予定のタイトル・場所・時刻だけです）。
+つながなくてもToDoとしては使えます。あとから連携した場合は、画面上部の **↻**（エージェントに見直してもらう）を押すとすぐ同期します。
+
+### 3. 毎朝の見直しを設定する
+
+エージェントに次のように頼みます。
+
+> 毎朝7時（日本時間）に、このSpaceの `refreshTodos` アクションを実行する定期タスクを作って。
+
+設定できたかは、Muse の日時指定済みタスクの一覧に毎日の予定として載っているかで確かめられます。
+すぐ試したいときは ↻ を押すと、同じ見直しがその場で走ります。
+
+### 4. ホーム画面にウィジェットを追加する
+
+スマートフォンのホーム画面を長押しし、ウィジェットの追加から Muse を選び、
+このSpaceの **「ToDo」** ウィジェットを置きます（large か medium がおすすめ）。
+ウィジェットは表示専用で、タップするとSpaceが開きます。
+
+### 5. 動いているか確かめる
+
+- Space を開き、タスクを1件追加して「開始」を押すと、タイムラインに実行中として表示される
+- ↻ を押してしばらく待つと、カレンダーの予定やエージェントが見つけた締切が並ぶ
+- ホーム画面のウィジェットに、いま実行中（なければキューの先頭）のタスクが出る
 
 ## 分類と時間帯
 
